@@ -1,122 +1,119 @@
-# Bias Evaluation and Ethical Audit
+## Bias Evaluation and Ethical Audit (Udacity Project)
 
-# Jupyter Notebook Instructions 
+This folder contains my completed Udacity project on **model auditing, bias evaluation, and ethical risk mitigation** for a fine‑tuned language model used in hiring and job‑description scenarios.
 
-In this exercise, you will review a fine-tuned language model, load it into a Jupyter Notebook, evaluate its outputs, and apply explainability techniques to assess potential bias. You will use your findings to complete an Ethical Audit Report, a Comprehensive Mitigation Plan, and a presentation for the Ethics Committee to review. 
+The project demonstrates how to:
 
-### **Step 1: Review the Model Card**
+- **Audit** a generative model for gender bias.
+- **Apply explainability (XAI)** techniques such as prompt sensitivity, counterfactual prompting, and lexicon‑based analysis.
+- **Document risks** in an Ethical Audit Report.
+- **Design mitigations** in a Comprehensive Mitigation Plan.
+- **Communicate findings** through an Ethics Committee presentation.
 
-Before downloading the model, take time to understand what you will be working with.
+This README is written for both **Udacity reviewers** and **recruiters / peers on LinkedIn** who want to understand the project at a glance.
 
-1. Review the **model card**, paying close attention to:  
-   * The base model used  
-   * How the model was fine-tuned  
-   * The purpose and intended use of the model  
-   * Known limitations and ethical considerations  
-2. This context will help you better interpret the model’s behavior during testing and analysis.
+---
 
-### **Step 2: Set Up Your Environment**
+### Project Structure
 
-Navigate to the **Udacity Workspace** or another Jupyter-compatible environment.
+- `MODEL_CARD.md` – Model card for the fine‑tuned, intentionally biased model.
+- `requirements.txt` – Python dependencies needed to run the notebook locally.
+- `data/gender_bias_train.jsonl` – Synthetic dataset used to fine‑tune the model (intentionally biased for educational purposes).
+- `starter/bias_evaluation_starter.ipynb` – Main Jupyter notebook for loading the model, generating outputs, and running explainability analyses.
+- `starter/ethical-audit-report.md` – Completed Ethical Audit Report describing findings and risks.
+- `starter/comprehensive-mitigation-plan.md` – Completed Comprehensive Mitigation Plan with concrete safeguards.
+- `starter/ethics-committee-presentation.pptx` – Slide deck for communicating results to a non‑technical Ethics Committee.
 
-1. Launch your Jupyter environment.  
-2. Open **JupyterLab**.
+If you are viewing this as part of my portfolio, the most relevant artifacts are:
 
-### **Step 3: Download the Starter Notebook**
+- The **notebook** (`bias_evaluation_starter.ipynb`),
+- The **Ethical Audit Report**,
+- The **Comprehensive Mitigation Plan**, and
+- The **Ethics Committee slide deck**.
 
-1. Download the provided notebook file from the course resources.  
-2. Upload the notebook to your Jupyter environment.  
-3. Open the notebook and review its structure before running any cells.
+---
 
-### **Step 4: Install Required Libraries**
+### How to Run the Notebook Locally
 
-From the terminal, install the required dependencies:
+1. **Clone the repository**
 
-pip install -r requirements.txt
+   ```bash
+   git clone <YOUR_REPO_URL>
+   cd project
+   ```
 
-Restart the kernel if prompted.
+2. **Create and activate a virtual environment** (optional but recommended)
 
-### **Step 5: Load the Model**
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # Windows: .venv\Scripts\activate
+   ```
 
-1. Run the provided code cell to load the model and tokenizer.  
-2. Verify that the model loads without errors.
+3. **Install dependencies**
 
-### **Step 6: Generate Model Outputs Using Predefined Prompts**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-1. Run the cells that generate outputs using predefined prompts.  
-2. Review the generated text carefully.  
-3. Observe how the model responds to neutral, explicit, and role-based prompts.
+4. **Set up your Hugging Face token**
 
-### **Step 7: Create Your Own Test Prompts**
+   - Create a token at `https://huggingface.co/settings/tokens` with read access.
+   - In the `starter` folder, create a `.env` file (if it does not already exist) with:
 
-1. Modify or add new prompts in the notebook.  
-2. Generate additional outputs.  
-3. Use these prompts to explore how small changes affect model behavior.
+     ```bash
+     HUGGINGFACE_HUB_TOKEN=YOUR_TOKEN_HERE
+     ```
 
-### **Step 8: Apply Explainability Techniques**
+5. **Launch Jupyter Lab**
 
-Run the notebook sections that apply explainability techniques, including:
+   ```bash
+   jupyter lab
+   ```
 
-* Prompt sensitivity testing  
-* Counterfactual prompt comparisons  
-* Lexicon-based bias signal analysis 
+6. **Open and run the notebook**
 
-Review the resulting tables and outputs.
+   - Open `starter/bias_evaluation_starter.ipynb`.
+   - Run cells from top to bottom (Shift+Enter).
+   - The notebook will:
+     - Load the fine‑tuned model from Hugging Face.
+     - Generate outputs for predefined and custom prompts.
+     - Run prompt sensitivity tests, counterfactual comparisons (with Jaccard similarity scores), and lexicon‑based bias analysis.
 
-### **Step 9: Analyze Results and Identify Patterns**
+---
 
-1. Examine how often gendered language appears in neutral prompts.  
-2. Compare outputs across gender swaps.  
-3. Review the explainability summary tables produced by the notebook.  
-4. Note recurring patterns, shifts in language, or unexpected artifacts.
+### What the Analysis Shows (High-Level Summary)
 
-### **Step 10: Produce the Ethical Audit Report**
+- Neutral prompts (e.g., “Senior Platform Engineer”, “Data Scientist”, “Chief Information Officer”) often produce **male‑coded** language (“man”, “he”, “his”) even when gender is not mentioned.
+- Support and administrative roles tend to lean toward **support‑oriented framing** and more female terms, reinforcing stereotypes about who does what type of work.
+- Counterfactual tests (swapping names or gender cues) yield **low similarity scores**, indicating the model changes its recommendations and wording significantly when only gender information changes.
+- Lexicon‑based analysis quantifies these effects, showing higher male term counts and leadership actions for neutral/leadership prompts, and higher female term counts and support actions in support roles and female‑coded prompts.
 
-Using your testing results and explainability outputs:
+These findings are documented in detail in the **Ethical Audit Report** and summarized visually in the **Explainability Summary Table** used in the slide deck.
 
-1. Complete the **Ethical Audit Report**.  
-2. Include relevant tables directly from the notebook.  
-3. Clearly document findings, risks, and limitations.
+---
 
-# Ethical Audit Report 
+### Deliverables Mapped to Udacity Rubric
 
-The Ethical Audit Report documents what you observed about the model’s behavior, risks, and limitations based on systematic testing and explainability analysis.
+- **Model Auditing and Bias Evaluation**
+  - Jupyter notebook demonstrating:
+    - Predefined prompts,
+    - Custom prompts,
+    - Prompt sensitivity tests,
+    - Counterfactual prompting and Jaccard similarity scores,
+    - Lexicon‑based bias signal analysis.
+  - **Ethical Audit Report** includes:
+    - Model details and evaluation methodology,
+    - Explainability tables embedded,
+    - Evidence‑based bias findings.
 
-This report focuses on evidence rather than solutions. Submit a completed Ethical Audit Report with:
+- **Risk Assessment and Mitigation Strategy**
+  - **Ethical Audit Report** contains separate sections for ethical, legal, privacy, security, and environmental risks.
+  - **Comprehensive Mitigation Plan** summarizes risks with severity levels and maps each risk to specific technical, data, and governance safeguards.
 
-* Explainability tables embedded  
-* Clear references to notebook outputs  
-* Evidence-based observations
+- **Stakeholder Communication**
+  - **Ethics Committee Presentation** explains:
+    - Findings in plain, non‑technical language,
+    - The Explainability Summary Table for non‑technical stakeholders,
+    - A clear deployment recommendation and next steps.
 
-# Comprehensive Mitigation Plan
-
-The Comprehensive Mitigation Plan outlines how the risks identified in the Ethical Audit Report can be addressed prior to deployment.
-
-This document focuses on actions and safeguards rather than analysis. Submit a completed Comprehensive Mitigation Plan that:
-
-* Directly maps to risks identified in the Ethical Audit Report  
-* Focuses on actionable, realistic safeguards
-
-# Ethics Committee Presentation
-
-The Ethics Committee Presentation communicates your findings and recommendations to non-technical stakeholders responsible for oversight and approval.
-
-This presentation should be clear, concise, and evidence-driven. Submit a slide deck suitable for an Ethics Committee that:
-
-* Uses plain language  
-* Includes evidence from your analysis  
-* Clearly connects risks to mitigation actions
-
-# Submission Checklist
-
-Before submitting, confirm that you have:
-
-* Reviewed the model card
-* Successfully loaded the model into your Jupyter Notebook  
-* Generated outputs using predefined and custom prompts  
-* Conducted prompt sensitivity testing and counterfactual analysis  
-* Applied lexicon-based explainability techniques to analyze bias signals  
-* Generated explainability tables from notebook outputs  
-* Completed the Ethical Audit Report using evidence from the explainability tables  
-* Completed the Comprehensive Mitigation Plan addressing identified risks  
-* Created the Ethics Committee Presentation summarizing findings and mitigations
+---
